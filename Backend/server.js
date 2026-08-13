@@ -6,7 +6,7 @@ import multer from "multer";
 import { CloudinaryStorage } from "multer-storage-cloudinary";
 import { v2 as cloudinary } from "cloudinary";
 
-import Memory from "./models/Memory.js";
+import Memory from "./models/memory.js";
 
 const app = express();
 const PORT = process.env.PORT || 4000;
