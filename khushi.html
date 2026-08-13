@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happiestttt Birthdaayyyy Khushiiiiii 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --hotpink:#ff3e8e;
+    --deeppink:#c81e6b;
+    --softpink:#ffd6e8;
+    --cream:#fff6fa;
+    --plum:#6b1846;
+    --gold:#ffc94a;
+    --shadow:rgba(107,24,70,0.25);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{
+    height:100%;
+    font-family:'Poppins', sans-serif;
+    background:var(--cream);
+    overflow-x:hidden;
+    color:var(--plum);
+  }
+  .screen{
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+
+  /* ---------- floating hearts bg ---------- */
+  .hearts{position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0;}
+  .hearts span{
+    position:absolute; bottom:-10%; font-size:22px; opacity:0.55;
+    animation:floatUp linear infinite;
+    color:var(--hotpink);
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(0deg); opacity:0;}
+    10%{opacity:0.6;}
+    100%{transform:translateY(-110vh) rotate(360deg); opacity:0;}
+  }
+
+  /* ---------- SCREEN 1: ASK ---------- */
+  #ask{
+    background:radial-gradient(circle at 30% 20%, #ffe0ef 0%, #ffb6d8 45%, #ff8fc4 100%);
+    flex-direction:column;
+    text-align:center;
+    padding:40px 20px;
+    z-index:1;
+  }
+  .question{
+    font-family:'Dancing Script', cursive;
+    font-weight:700;
+    color:var(--plum);
+    line-height:1.25;
+    max-width:800px;
+    margin-bottom:50px;
+    text-shadow:2px 2px 0 rgba(255,255,255,0.5);
+  }
+  .question .big{ font-size:clamp(2.2rem, 7vw, 4.2rem); display:block;}
+  .question .stretch{
+    display:inline-block;
+    animation:wiggle 2.2s ease-in-out infinite;
+  }
+  .question .stretch:nth-child(odd){ animation-delay:0.3s; }
+  @keyframes wiggle{
+    0%,100%{ transform:rotate(-1.5deg) scale(1); }
+    50%{ transform:rotate(1.5deg) scale(1.04); }
+  }
+
+  .btn-row{
+    display:flex; gap:34px; align-items:center; justify-content:center;
+    position:relative;
+    min-height:100px;
+    width:100%;
+  }
+  .yes-btn, .no-btn{
+    font-family:'Poppins', sans-serif;
+    font-weight:600;
+    font-size:1.15rem;
+    padding:16px 38px;
+    border-radius:50px;
+    border:none;
+    cursor:pointer;
+    box-shadow:0 8px 20px var(--shadow);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .yes-btn{
+    background:linear-gradient(135deg, var(--hotpink), var(--deeppink));
+    color:#fff;
+  }
+  .yes-btn:hover{ transform:scale(1.08); box-shadow:0 12px 26px var(--shadow); }
+  .no-btn{
+    background:#fff;
+    color:var(--deeppink);
+    border:2px solid var(--deeppink);
+    position:relative;
+  }
+  #no-btn-wrapper{
+    position:relative;
+  }
+  .no-btn.runaway{
+    position:fixed;
+    transition:top 0.18s ease, left 0.18s ease;
+  }
+  .hint{
+    margin-top:26px;
+    font-size:0.9rem;
+    color:var(--plum);
+    opacity:0.7;
+    font-style:italic;
+  }
+
+  /* ---------- SCREEN 2: DOOR ---------- */
+  #door-screen{
+    display:none;
+    background:linear-gradient(180deg, #4a0f30 0%, #6b1846 100%);
+    perspective:1800px;
+    overflow:hidden;
+    z-index:1;
+  }
+  .door-frame{
+    position:absolute;
+    inset:0;
+    display:flex;
+  }
+  .door{
+    width:50%;
+    height:100%;
+    background:
+      linear-gradient(135deg, var(--hotpink) 0%, var(--deeppink) 55%, #a0134f 100%);
+    position:relative;
+    transition:transform 1.3s cubic-bezier(.7,0,.3,1);
+    box-shadow:inset 0 0 60px rgba(0,0,0,0.25);
+    border:6px solid var(--gold);
+  }
+  .door::before{
+    content:'';
+    position:absolute;
+    inset:18px;
+    border:3px solid rgba(255,255,255,0.35);
+    border-radius:6px;
+  }
+  .door-left{ transform-origin:left center; }
+  .door-right{ transform-origin:right center; }
+  .door-left.open{ transform:rotateY(-112deg); }
+  .door-right.open{ transform:rotateY(112deg); }
+  .knob{
+    position:absolute; top:50%; width:16px; height:16px; border-radius:50%;
+    background:var(--gold); box-shadow:0 0 10px rgba(255,201,74,0.9);
+  }
+  .door-left .knob{ right:24px; }
+  .door-right .knob{ left:24px; }
+
+  .bday-message{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+    opacity:0;
+    transition:opacity 1s ease 0.6s;
+    z-index:0;
+  }
+  .bday-message.show{ opacity:1; }
+  .bday-message h1{
+    font-family:'Dancing Script', cursive;
+    font-weight:700;
+    font-size:clamp(2.4rem, 8vw, 5rem);
+    color:#fff;
+    text-shadow:0 0 25px rgba(255,201,74,0.8), 0 0 4px #fff;
+  }
+  .bday-message p{
+    margin-top:18px;
+    color:var(--softpink);
+    font-size:1.1rem;
+    letter-spacing:1px;
+  }
+  .continue-btn{
+    margin-top:36px;
+    padding:14px 34px;
+    border-radius:50px;
+    border:2px solid var(--gold);
+    background:transparent;
+    color:var(--gold);
+    font-weight:600;
+    font-size:1rem;
+    cursor:pointer;
+    transition:all 0.2s ease;
+    opacity:0;
+    animation:fadeInBtn 1s ease 1.6s forwards;
+  }
+  .continue-btn:hover{ background:var(--gold); color:var(--plum); }
+  @keyframes fadeInBtn{ to{opacity:1;} }
+
+  .sparkle{
+    position:absolute;
+    color:var(--gold);
+    font-size:1.4rem;
+    opacity:0;
+    animation:sparklePop 1.8s ease forwards;
+  }
+  @keyframes sparklePop{
+    0%{ opacity:0; transform:scale(0) rotate(0deg); }
+    40%{ opacity:1; transform:scale(1.2) rotate(90deg); }
+    100%{ opacity:0; transform:scale(0.6) rotate(180deg) translateY(-40px); }
+  }
+
+  /* ---------- SCREEN 3: MEMORIES ---------- */
+  #memories{
+    display:none;
+    background:var(--cream);
+    flex-direction:column;
+    padding:60px 20px 100px;
+    z-index:1;
+  }
+  .mem-title{
+    font-family:'Dancing Script', cursive;
+    font-weight:700;
+    font-size:clamp(2rem, 6vw, 3.4rem);
+    color:var(--deeppink);
+    text-align:center;
+    margin-bottom:10px;
+  }
+  .mem-sub{
+    text-align:center;
+    color:var(--plum);
+    opacity:0.7;
+    margin-bottom:50px;
+    font-size:0.95rem;
+  }
+  .gallery{
+    max-width:1000px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:40px;
+  }
+  .polaroid{
+    background:#fff;
+    padding:16px 16px 20px;
+    border-radius:6px;
+    box-shadow:0 12px 30px var(--shadow);
+    transform:rotate(var(--tilt, -2deg));
+    transition:transform 0.25s ease;
+  }
+  .polaroid:nth-child(2n){ --tilt:2deg; }
+  .polaroid:nth-child(3n){ --tilt:-1deg; }
+  .polaroid:hover{ transform:rotate(0deg) scale(1.03); }
+  .photo-slot{
+    width:100%;
+    aspect-ratio:1/1;
+    border-radius:3px;
+    background:repeating-linear-gradient(45deg, var(--softpink), var(--softpink) 10px, #ffeaf4 10px, #ffeaf4 20px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--deeppink);
+    font-size:2.2rem;
+    overflow:hidden;
+  }
+  .photo-slot img{
+    width:100%; height:100%; object-fit:cover; display:none;
+  }
+  .caption{
+    margin-top:14px;
+    font-family:'Caveat', cursive;
+    font-size:1.35rem;
+    font-weight:700;
+    color:var(--plum);
+    text-align:center;
+    line-height:1.3;
+  }
+  .footer-note{
+    text-align:center;
+    margin-top:70px;
+    font-family:'Dancing Script', cursive;
+    font-size:1.6rem;
+    color:var(--deeppink);
+  }
+
+  @media (max-width:480px){
+    .btn-row{ flex-direction:row; gap:18px; }
+    .yes-btn,.no-btn{ padding:13px 26px; font-size:1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts" id="heartsBg"></div>
+
+<!-- SCREEN 1 -->
+<section class="screen" id="ask">
+  <div class="question">
+    <span class="big"><span class="stretch">Areee</span> <span class="stretch">youuuu</span></span>
+    <span class="big"><span class="stretch">mahee's</span> <span class="stretch">Pyariiii</span></span>
+    <span class="big"><span class="stretch">waaaaliii</span> <span class="stretch">dosttttt</span> 💗</span>
+  </div>
+  <div class="btn-row">
+    <button class="yes-btn" id="yesBtn">Haannn yaar 🥰</button>
+    <div id="no-btn-wrapper">
+      <button class="no-btn" id="noBtn">Nahiii 🙈</button>
+    </div>
+  </div>
+  <p class="hint">psst... that "nahiii" button doesn't really want to be clicked</p>
+</section>
+
+<!-- SCREEN 2 -->
+<section class="screen" id="door-screen">
+  <div class="bday-message" id="bdayMsg">
+    <h1>Happiestttt<br>birthdaayyyy<br>khushiiiiii</h1>
+    <p>✨ made this just for you, with all my love ✨</p>
+    <button class="continue-btn" id="continueBtn">open our memories →</button>
+  </div>
+  <div class="door-frame">
+    <div class="door door-left" id="doorLeft"><div class="knob"></div></div>
+    <div class="door door-right" id="doorRight"><div class="knob"></div></div>
+  </div>
+</section>
+
+<!-- SCREEN 3 -->
+<section class="screen" id="memories">
+  <div class="mem-title">our little world 💌</div>
+  <div class="mem-sub">every memory with you is my favourite one</div>
+
+  <div class="gallery">
+    <div class="polaroid">
+      <div class="photo-slot" data-slot="1">📷</div>
+      <div class="caption">write your first memory caption here</div>
+    </div>
+    <div class="polaroid">
+      <div class="photo-slot" data-slot="2">📷</div>
+      <div class="caption">that one day we couldn't stop laughing</div>
+    </div>
+    <div class="polaroid">
+      <div class="photo-slot" data-slot="3">📷</div>
+      <div class="caption">our favourite spot, our favourite people</div>
+    </div>
+    <div class="polaroid">
+      <div class="photo-slot" data-slot="4">📷</div>
+      <div class="caption">forever grateful for this friendship</div>
+    </div>
+  </div>
+
+  <div class="footer-note">happy birthday my pyariii dosttt, I love you so much 💗</div>
+</section>
+
+<script>
+  // floating hearts background
+  const heartsBg = document.getElementById('heartsBg');
+  const heartChars = ['💗','💖','💕','✨','🎀'];
+  for(let i=0;i<18;i++){
+    const s = document.createElement('span');
+    s.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+    s.style.left = Math.random()*100+'%';
+    s.style.animationDuration = (6+Math.random()*8)+'s';
+    s.style.animationDelay = (Math.random()*8)+'s';
+    s.style.fontSize = (14+Math.random()*18)+'px';
+    heartsBg.appendChild(s);
+  }
+
+  // ---- runaway "no" button ----
+  const noBtn = document.getElementById('noBtn');
+  const noWrapper = document.getElementById('no-btn-wrapper');
+  let dodging = false;
+
+  function dodge(e){
+    dodging = true;
+    noBtn.classList.add('runaway');
+    const btnW = noBtn.offsetWidth;
+    const btnH = noBtn.offsetHeight;
+    const margin = 20;
+    const maxX = window.innerWidth - btnW - margin;
+    const maxY = window.innerHeight - btnH - margin;
+    let newX = Math.random()*maxX;
+    let newY = Math.random()*maxY;
+    noBtn.style.left = Math.max(margin,newX)+'px';
+    noBtn.style.top = Math.max(margin,newY)+'px';
+  }
+
+  noBtn.addEventListener('mouseenter', dodge);
+  noBtn.addEventListener('touchstart', function(e){ e.preventDefault(); dodge(e); }, {passive:false});
+  window.addEventListener('mousemove', function(e){
+    if(!dodging) return;
+    const rect = noBtn.getBoundingClientRect();
+    const cx = rect.left + rect.width/2;
+    const cy = rect.top + rect.height/2;
+    const dist = Math.hypot(e.clientX-cx, e.clientY-cy);
+    if(dist < 90){ dodge(e); }
+  });
+
+  // ---- yes button -> door animation ----
+  const yesBtn = document.getElementById('yesBtn');
+  const askScreen = document.getElementById('ask');
+  const doorScreen = document.getElementById('door-screen');
+  const doorLeft = document.getElementById('doorLeft');
+  const doorRight = document.getElementById('doorRight');
+  const bdayMsg = document.getElementById('bdayMsg');
+
+  yesBtn.addEventListener('click', () => {
+    askScreen.style.display = 'none';
+    doorScreen.style.display = 'flex';
+    setTimeout(() => {
+      doorLeft.classList.add('open');
+      doorRight.classList.add('open');
+      spawnSparkles();
+    }, 400);
+    setTimeout(() => {
+      bdayMsg.classList.add('show');
+    }, 1300);
+  });
+
+  function spawnSparkles(){
+    for(let i=0;i<14;i++){
+      const sp = document.createElement('div');
+      sp.className = 'sparkle';
+      sp.textContent = ['✨','⭐','🎉','💫'][Math.floor(Math.random()*4)];
+      sp.style.left = (10+Math.random()*80)+'%';
+      sp.style.top = (10+Math.random()*80)+'%';
+      sp.style.animationDelay = (Math.random()*0.6)+'s';
+      doorScreen.appendChild(sp);
+      setTimeout(()=>sp.remove(), 2500);
+    }
+  }
+
+  // ---- continue to memories ----
+  const continueBtn = document.getElementById('continueBtn');
+  const memories = document.getElementById('memories');
+  continueBtn.addEventListener('click', () => {
+    doorScreen.style.display = 'none';
+    memories.style.display = 'flex';
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
