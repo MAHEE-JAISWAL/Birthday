@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Heart, Sparkles, Camera, Plus, Loader2, X } from "lucide-react";
 
-const API_BASE = "http://localhost:4000";
+const API_BASE = "https://khushi23.onrender.com";
 
 export default function KhushiBirthday() {
   const [stage, setStage] = useState("ask"); // ask -> door -> memories
